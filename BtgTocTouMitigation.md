@@ -36,9 +36,8 @@ These changes are intended to simply integrate into existing firmware
 solutions. For the changes to function as intended, the platform
 should follow these guidelines.
 
-1. Always ensure PcdShadowPeimOnBoot and PcdShadowPeimOnS3Boot
-   (if platform supports S3) are set if Boot Guard is enabled and
-   V=1 or M=1.
+1. Always ensure PcdMigrateTemporaryRamFirmwareVolume are TRUE
+   if Boot Guard is enabled and V=1 or M=1.
 2. Ensure that all PEIMs are relocatable. Relocation tables should
    not be stripped.
 3. If an Intel(r) Firmware Support Package (FSP) binary solution is
@@ -48,9 +47,8 @@ should follow these guidelines.
    migration code introduced here cannot identify.
 5. Migrate the FIT table based on platform requirements for FIT
    access in post-memory.
-6. Enable paging after memory initialization and mark any IBB
-   verified address ranges as Not Present.
-   (example in CpuPaging.c)
+6. Add SecMigrationPei PEIM if necessary and porting the pointer to
+   SEC code.
 
 # High-Level Migration Required
 Resources that must be migrated can be categorized as code or data.
